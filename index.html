@@ -1,313 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lost in Space | Uday</title>
-
+<meta name="theme-color" content="#03020a">
+<title>Uday — Beyond the Void</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--violet:#a56cff;--cyan:#72caff;--pink:#ff83d5}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden;background:#03020a;color:#f5efff;font-family:Inter,Segoe UI,Arial,sans-serif}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.aurora{position:fixed;inset:-35%;z-index:0;pointer-events:none;filter:blur(75px);opacity:.72;background:
+radial-gradient(ellipse at 72% 48%,#6522a855 0,transparent 34%),
+radial-gradient(ellipse at 88% 70%,#123f8b55 0,transparent 30%),
+radial-gradient(ellipse at 48% 12%,#6b174b33 0,transparent 28%),
+radial-gradient(ellipse at 12% 80%,#172c6b44 0,transparent 35%);
+animation:auroraDrift 26s ease-in-out infinite alternate}
+@keyframes auroraDrift{to{transform:translate3d(-4%,3%,0) rotate(8deg) scale(1.12)}}
+.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#02010899 100%)}
+.grain{position:fixed;inset:-50%;z-index:4;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");animation:grainMove .25s steps(2) infinite}
+@keyframes grainMove{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
 
-body{
-  min-height:100vh;
-  overflow:hidden;
-  background:#020108;
-  color:white;
-  font-family:Arial,sans-serif;
-}
+/* Cinematic black hole */
+.black-hole{position:fixed;z-index:1;width:min(57vw,690px);aspect-ratio:1;right:1.5%;top:50%;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 0 55px #6526c955);animation:holeFloat 11s ease-in-out infinite}
+@keyframes holeFloat{50%{translate:0 -12px}}
+.halo{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,#5220a566 13%,#f4a0ff 17%,#6f49ff 22%,transparent 30% 45%,#4c9eff88 53%,#d78bff 59%,transparent 67% 82%,#a34fff88 91%,transparent);filter:blur(18px);animation:haloSpin 24s linear infinite}
+@keyframes haloSpin{to{rotate:360deg}}
+.lens{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#000 0 24%,#080512 25% 31%,transparent 32%);box-shadow:0 0 0 2px #d9a6ff66,0 0 22px 7px #a35cffaa,0 0 65px 18px #5425b777}
+.disk-wrap{position:absolute;inset:4%;border-radius:50%;transform:rotate(-17deg) scaleY(.37);overflow:hidden}
+.disk{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 7%,#3420a9 11%,#8e45ff 15%,#ffd1fb 18%,#ff9bce 21%,#6a39ff 25%,#17104b 30%,transparent 37% 48%,#1b60b8 54%,#b4e7ff 58%,#8b54ff 63%,#25105c 69%,transparent 76% 88%,#a14bff 94%,transparent);filter:blur(7px);animation:diskSpin 8s linear infinite;box-shadow:0 0 45px #a75aff}
+.disk:after{content:"";position:absolute;inset:17%;border-radius:50%;border:13px solid #e4b4ff88;filter:blur(12px)}
+@keyframes diskSpin{to{rotate:360deg}}
+.disk-inner{position:absolute;inset:17%;border-radius:50%;background:conic-gradient(from 180deg,transparent,#ffb9e9,#6b55ff,transparent,#8edbff,transparent);filter:blur(5px);animation:diskSpin 4.5s linear infinite reverse}
+.horizon{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#080711,#000 65%);box-shadow:0 0 0 7px #090613,0 0 24px 10px #000,0 0 48px 13px #8c43ff99}
+.horizon:after{content:"";position:absolute;inset:-13%;border-radius:50%;border:2px solid #d4a0ff88;filter:blur(3px)}
+.streak{position:absolute;width:115%;height:1px;left:-7%;top:50%;background:linear-gradient(90deg,transparent,#b6a1ff88,#fff,#d78cff88,transparent);filter:blur(2px);transform:rotate(-17deg);opacity:.7}
 
-#space{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
+/* Profile panel */
+.profile{position:relative;z-index:5;width:min(440px,88vw);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7vw clamp(25px,7vw,110px);background:linear-gradient(90deg,#05030df2 0%,#05030dcc 70%,transparent 100%)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#b7a2d8;font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:28px}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+.avatar-shell{width:132px;height:132px;padding:3px;border-radius:50%;position:relative;margin-bottom:30px;background:conic-gradient(from 0deg,#b77cff,#72caff,#f18cda,#6337c8,#b77cff);box-shadow:0 0 24px #9c58ff55,0 0 65px #6230a533;animation:ringTurn 12s linear infinite}
+@keyframes ringTurn{to{rotate:360deg}}
+.avatar-inner{width:100%;height:100%;padding:4px;border-radius:50%;background:#080612}
+.avatar{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;background:#171020}
+h1{margin:0;color:#fff;font-size:clamp(43px,6vw,70px);font-weight:500;letter-spacing:.16em;line-height:1;text-shadow:0 0 28px #a66aff66}
+.subtitle{margin:16px 0 0;color:#b6a6d1;font-size:11px;letter-spacing:.34em;text-transform:uppercase}
+.rule{width:72px;height:1px;margin:30px 0 22px;background:linear-gradient(90deg,#bd8aff,transparent)}
+.quote{max-width:280px;color:#d1c8df;font-family:Georgia,serif;font-size:17px;font-style:italic;line-height:1.7}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.links a{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid #a77bd655;border-radius:3px;color:#eee5ff;text-decoration:none;font-size:10px;letter-spacing:2px;background:#100b1dbb;transition:.3s}
+.links a:hover{border-color:#d1aaff;box-shadow:0 0 22px #914dff55;background:#251439;transform:translateY(-3px)}
+.links a span{color:#bd91ff;font-size:14px}
+.bottom-note{position:absolute;left:clamp(25px,7vw,110px);bottom:34px;color:#766a8b;font-size:9px;letter-spacing:3px}
+.bottom-note b{color:#b69ae1;font-weight:400}
+.corner{position:fixed;z-index:5;right:32px;bottom:28px;color:#837596;font-size:9px;letter-spacing:3px;text-align:right}
+.corner strong{display:block;color:#c3a4f3;font-weight:400;margin-bottom:7px}
+@media(max-width:700px){
+ body{overflow:auto;min-height:100svh}
+ .black-hole{width:100vw;right:-30vw;top:18%;opacity:.72}
+ .profile{width:100%;min-height:100svh;padding:15vh 9vw 90px;background:linear-gradient(90deg,#05030de8,#05030d88 80%,transparent)}
+ .avatar-shell{width:108px;height:108px;margin-bottom:25px}
+ h1{font-size:48px}
+ .quote{font-size:15px}
+ .bottom-note{bottom:22px}
+ .corner{display:none}
 }
-
-.nebula{
-  position:fixed;
-  inset:-30%;
-  background:
-  radial-gradient(ellipse at 65% 45%,#45107866,transparent 35%),
-  radial-gradient(ellipse at 30% 70%,#102b7866,transparent 35%),
-  radial-gradient(ellipse at 75% 80%,#9a164333,transparent 30%);
-  filter:blur(55px);
-  animation:nebula 18s ease-in-out infinite alternate;
-  pointer-events:none;
-}
-
-@keyframes nebula{
-  from{transform:rotate(0deg) scale(1)}
-  to{transform:rotate(12deg) scale(1.2)}
-}
-
-/* BLACK HOLE */
-.blackhole{
-  position:fixed;
-  width:330px;
-  height:330px;
-  top:12%;
-  right:8%;
-  transform:translate(var(--mx,0),var(--my,0));
-  transition:transform .2s ease-out;
-}
-
-.disk{
-  position:absolute;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:conic-gradient(
-    transparent,
-    #6817c9,
-    #ff72d6,
-    #4b8cff,
-    #9e48ff,
-    transparent
-  );
-  filter:blur(9px);
-  animation:spin 5s linear infinite;
-  transform:scaleY(.36) rotate(-20deg);
-  box-shadow:0 0 50px #a42bff88;
-}
-
-.disk2{
-  position:absolute;
-  inset:25px;
-  border-radius:50%;
-  background:conic-gradient(
-    transparent,#ffb4f7,#6932ff,transparent
-  );
-  filter:blur(5px);
-  animation:spin 3s linear infinite reverse;
-  transform:scaleY(.45);
-}
-
-.core{
-  position:absolute;
-  width:115px;
-  height:115px;
-  border-radius:50%;
-  background:#000;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  box-shadow:0 0 30px #000,0 0 60px #8a29ff;
-}
-
-@keyframes spin{
-  to{rotate:360deg}
-}
-
-/* FLOATING PLANET */
-.planet{
-  position:fixed;
-  left:10%;
-  bottom:12%;
-  width:100px;
-  height:100px;
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#b8a0ff,#45247f 40%,#09051d 75%);
-  box-shadow:inset -20px -10px 30px #000,0 0 35px #7734b966;
-  animation:float 7s ease-in-out infinite;
-}
-
-@keyframes float{
-  50%{transform:translateY(-30px)}
-}
-
-/* PROFILE */
-.card{
-  position:relative;
-  z-index:5;
-  width:min(360px,88vw);
-  margin:auto;
-  top:50%;
-  transform:translateY(-50%);
-  text-align:center;
-  padding:35px 25px;
-  background:#080713b8;
-  backdrop-filter:blur(16px);
-  border:1px solid #a56bff44;
-  border-radius:25px;
-  box-shadow:0 0 55px #6d20aa33;
-}
-
-.avatar-ring{
-  width:125px;
-  height:125px;
-  margin:0 auto 20px;
-  padding:4px;
-  border-radius:50%;
-  background:conic-gradient(#a855ff,#31b9ff,#ff4dd8,#a855ff);
-  animation:spin 7s linear infinite;
-  box-shadow:0 0 25px #983dff88;
-}
-
-.avatar{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  border:4px solid #080713;
-}
-
-h1{
-  font-size:30px;
-  letter-spacing:5px;
-  text-shadow:0 0 20px #a45cff;
-}
-
-.subtitle{
-  color:#bba8df;
-  font-size:12px;
-  letter-spacing:4px;
-  margin:12px 0 25px;
-}
-
-.links{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-}
-
-.links a,.music{
-  text-decoration:none;
-  color:white;
-  border:1px solid #8c54c9;
-  background:#211333aa;
-  padding:11px 18px;
-  border-radius:30px;
-  font-size:12px;
-  transition:.3s;
-}
-
-.links a:hover,.music:hover{
-  background:#7734b9;
-  box-shadow:0 0 20px #a54bff;
-  transform:translateY(-3px);
-}
-
-.music{
-  margin-top:20px;
-  cursor:pointer;
-}
-
-.footer{
-  color:#71648b;
-  font-size:10px;
-  margin-top:24px;
-  letter-spacing:2px;
-}
-
-@media(max-width:600px){
-  .blackhole{
-    width:230px;height:230px;
-    top:8%;right:-55px;
-  }
-  .planet{width:65px;height:65px}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<canvas id="space"></canvas>
-<div class="nebula"></div>
-
-<div class="blackhole" id="hole">
-  <div class="disk"></div>
-  <div class="disk2"></div>
-  <div class="core"></div>
+<canvas id="universe" aria-hidden="true"></canvas>
+<div class="aurora"></div>
+<div class="black-hole" aria-hidden="true">
+  <div class="halo"></div>
+  <div class="disk-wrap"><div class="disk"></div><div class="disk-inner"></div></div>
+  <div class="lens"></div>
+  <div class="streak"></div>
+  <div class="horizon"></div>
 </div>
-
-<div class="planet"></div>
-
-<div class="card">
-
-  <div class="avatar-ring">
-    <img class="avatar" src="profile.jpg" alt="Profile picture">
+<main class="profile">
+  <div class="eyebrow">A signal from the void</div>
+  <div class="avatar-shell">
+    <div class="avatar-inner">
+      <img class="avatar" src="./profile.jpg" alt="Uday's profile picture">
+    </div>
   </div>
-
   <h1>UDAY</h1>
-  <p class="subtitle">LOST IN THE UNIVERSE</p>
-
-  <div class="links">
-    <a href="https://instagram.com/" target="_blank">INSTAGRAM</a>
-    <a href="https://discord.com/" target="_blank">DISCORD</a>
-  </div>
-
-  <button class="music" onclick="toggleMusic()" id="musicBtn">
-    ♫ PLAY MUSIC
-  </button>
-
-  <audio id="audio" src="music.mp3" loop></audio>
-
-  <p class="footer">SOMEWHERE IN INFINITY ✦</p>
-</div>
-
+  <p class="subtitle">Somewhere beyond the stars</p>
+  <div class="rule"></div>
+  <p class="quote">“Not all those who wander are lost.”</p>
+  <nav class="links" aria-label="Social links">
+    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><span>↗</span> INSTAGRAM</a>
+    <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"><span>⌁</span> DISCORD</a>
+  </nav>
+  <div class="bottom-note">NO SIGNAL <b>·</b> NO LIMITS <b>·</b> INFINITE SPACE</div>
+</main>
+<div class="corner"><strong>DEEP SPACE / 001</strong>THE VOID IS CALLING</div>
+<div class="vignette"></div><div class="grain"></div>
 <script>
-// STAR FIELD
-const canvas=document.getElementById("space");
-const ctx=canvas.getContext("2d");
-let stars=[];
-
-function resize(){
-  canvas.width=innerWidth;
-  canvas.height=innerHeight;
-  stars=Array.from({length:250},()=>({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height,
-    r:Math.random()*1.5,
-    a:Math.random(),
-    speed:Math.random()*.008
-  }));
-}
-resize();
-window.addEventListener("resize",resize);
-
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  stars.forEach(s=>{
-    s.a+=s.speed;
-    ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
-    ctx.fillStyle="white";
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fill();
-
-    s.y+=.12;
-    if(s.y>canvas.height)s.y=0;
-  });
-
-  ctx.globalAlpha=1;
-  requestAnimationFrame(animate);
-}
-animate();
-
-// MOUSE PARALLAX
-document.addEventListener("mousemove",e=>{
-  const x=(e.clientX/innerWidth-.5)*25;
-  const y=(e.clientY/innerHeight-.5)*25;
-  document.getElementById("hole").style.setProperty("--mx",x+"px");
-  document.getElementById("hole").style.setProperty("--my",y+"px");
-});
-
-// MUSIC
-function toggleMusic(){
-  const audio=document.getElementById("audio");
-  const btn=document.getElementById("musicBtn");
-
-  if(audio.paused){
-    audio.play();
-    btn.textContent="♫ PAUSE MUSIC";
-  }else{
-    audio.pause();
-    btn.textContent="♫ PLAY MUSIC";
-  }
-}
+(() => {
+ const canvas=document.getElementById('universe');
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,stars=[],dust=[],shooters=[];
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   w=innerWidth;h=innerHeight;
+   canvas.width=w*dpr;canvas.height=h*dpr;
+   canvas.style.width=w+'px';canvas.style.height=h+'px';
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   stars=Array.from({length:Math.min(360,Math.floor(w*h/3800))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.35+.15,a:Math.random()*6,s:Math.random()*.012+.002}));
+   dust=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,v:Math.random()*.22+.04,a:Math.random()*.35+.08}));
+ }
+ function draw(){
+   ctx.clearRect(0,0,w,h);
+   for(const s of stars){
+     s.a+=s.s;
+     ctx.globalAlpha=.28+(Math.sin(s.a)+1)*.34;
+     ctx.fillStyle='#e9ddff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+   }
+   for(const p of dust){
+     p.y-=p.v;p.x+=Math.sin(p.y*.006)*.12;
+     if(p.y<0){p.y=h;p.x=Math.random()*w}
+     ctx.globalAlpha=p.a;ctx.fillStyle='#a98bdb';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   }
+   if(!reduce && Math.random()<.006)shooters.push({x:Math.random()*w*.8,y:Math.random()*h*.45,v:9+Math.random()*6,life:0});
+   shooters=shooters.filter(q=>q.life<24);
+   for(const q of shooters){
+     q.x+=q.v;q.y+=q.v*.35;q.life++;
+     ctx.globalAlpha=1-q.life/24;
+     const g=ctx.createLinearGradient(q.x-90,q.y-32,q.x,q.y);
+     g.addColorStop(0,'transparent');g.addColorStop(1,'#fff');
+     ctx.strokeStyle=g;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(q.x-90,q.y-32);ctx.lineTo(q.x,q.y);ctx.stroke();
+   }
+   ctx.globalAlpha=1;
+   if(!reduce)requestAnimationFrame(draw);
+ }
+ resize();draw();window.addEventListener('resize',resize);
+})();
 </script>
-
 </body>
 </html>
