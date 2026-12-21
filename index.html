@@ -1,74 +1,313 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost in Space | Uday</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0; min-height: 100vh; display: grid;
-  place-items: center; font-family: Arial, sans-serif;
-  color: white; background: linear-gradient(135deg,#101018,#302447,#101018);
-  background-size: 300% 300%;
-  animation: glow 12s ease infinite;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  background:#020108;
+  color:white;
+  font-family:Arial,sans-serif;
 }
-@keyframes glow {
-  50% { background-position: 100% 100%; }
+
+#space{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
 }
-main {
-  width: min(90%, 380px); padding: 32px 24px;
-  text-align: center; border: 1px solid #ffffff30;
-  border-radius: 24px; background: #ffffff10;
-  backdrop-filter: blur(16px);
+
+.nebula{
+  position:fixed;
+  inset:-30%;
+  background:
+  radial-gradient(ellipse at 65% 45%,#45107866,transparent 35%),
+  radial-gradient(ellipse at 30% 70%,#102b7866,transparent 35%),
+  radial-gradient(ellipse at 75% 80%,#9a164333,transparent 30%);
+  filter:blur(55px);
+  animation:nebula 18s ease-in-out infinite alternate;
+  pointer-events:none;
 }
-.avatar {
-  width: 110px; height: 110px; object-fit: cover;
-  border-radius: 50%; border: 3px solid #c6a6ff;
+
+@keyframes nebula{
+  from{transform:rotate(0deg) scale(1)}
+  to{transform:rotate(12deg) scale(1.2)}
 }
-h1 { margin: 16px 0 6px; }
-p { color: #ddd; }
-a, button {
-  display: block; width: 100%; margin-top: 12px;
-  padding: 13px; border-radius: 12px; border: 0;
-  background: #ffffff18; color: white;
-  text-decoration: none; font-size: 16px; cursor: pointer;
+
+/* BLACK HOLE */
+.blackhole{
+  position:fixed;
+  width:330px;
+  height:330px;
+  top:12%;
+  right:8%;
+  transform:translate(var(--mx,0),var(--my,0));
+  transition:transform .2s ease-out;
 }
-a:hover, button:hover { background: #ffffff30; }
-@media (prefers-reduced-motion: reduce) {
-  body { animation: none; }
+
+.disk{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:conic-gradient(
+    transparent,
+    #6817c9,
+    #ff72d6,
+    #4b8cff,
+    #9e48ff,
+    transparent
+  );
+  filter:blur(9px);
+  animation:spin 5s linear infinite;
+  transform:scaleY(.36) rotate(-20deg);
+  box-shadow:0 0 50px #a42bff88;
+}
+
+.disk2{
+  position:absolute;
+  inset:25px;
+  border-radius:50%;
+  background:conic-gradient(
+    transparent,#ffb4f7,#6932ff,transparent
+  );
+  filter:blur(5px);
+  animation:spin 3s linear infinite reverse;
+  transform:scaleY(.45);
+}
+
+.core{
+  position:absolute;
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  background:#000;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 30px #000,0 0 60px #8a29ff;
+}
+
+@keyframes spin{
+  to{rotate:360deg}
+}
+
+/* FLOATING PLANET */
+.planet{
+  position:fixed;
+  left:10%;
+  bottom:12%;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#b8a0ff,#45247f 40%,#09051d 75%);
+  box-shadow:inset -20px -10px 30px #000,0 0 35px #7734b966;
+  animation:float 7s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-30px)}
+}
+
+/* PROFILE */
+.card{
+  position:relative;
+  z-index:5;
+  width:min(360px,88vw);
+  margin:auto;
+  top:50%;
+  transform:translateY(-50%);
+  text-align:center;
+  padding:35px 25px;
+  background:#080713b8;
+  backdrop-filter:blur(16px);
+  border:1px solid #a56bff44;
+  border-radius:25px;
+  box-shadow:0 0 55px #6d20aa33;
+}
+
+.avatar-ring{
+  width:125px;
+  height:125px;
+  margin:0 auto 20px;
+  padding:4px;
+  border-radius:50%;
+  background:conic-gradient(#a855ff,#31b9ff,#ff4dd8,#a855ff);
+  animation:spin 7s linear infinite;
+  box-shadow:0 0 25px #983dff88;
+}
+
+.avatar{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid #080713;
+}
+
+h1{
+  font-size:30px;
+  letter-spacing:5px;
+  text-shadow:0 0 20px #a45cff;
+}
+
+.subtitle{
+  color:#bba8df;
+  font-size:12px;
+  letter-spacing:4px;
+  margin:12px 0 25px;
+}
+
+.links{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.links a,.music{
+  text-decoration:none;
+  color:white;
+  border:1px solid #8c54c9;
+  background:#211333aa;
+  padding:11px 18px;
+  border-radius:30px;
+  font-size:12px;
+  transition:.3s;
+}
+
+.links a:hover,.music:hover{
+  background:#7734b9;
+  box-shadow:0 0 20px #a54bff;
+  transform:translateY(-3px);
+}
+
+.music{
+  margin-top:20px;
+  cursor:pointer;
+}
+
+.footer{
+  color:#71648b;
+  font-size:10px;
+  margin-top:24px;
+  letter-spacing:2px;
+}
+
+@media(max-width:600px){
+  .blackhole{
+    width:230px;height:230px;
+    top:8%;right:-55px;
+  }
+  .planet{width:65px;height:65px}
 }
 </style>
 </head>
+
 <body>
-<main>
-  <img class="avatar" src="profile.jpg.jpg" alt="Profile picture">
-  <h1>𓆩𝑢𝑑𝑎𝑦𓆪</h1>
-  <p>A little shy, very genuine. ♡</p>
 
-  <a href="https://instagram.com/YOUR_USERNAME">Instagram</a>
-  <a href="https://discord.com/users/YOUR_ID">Discord</a>
-  <a href="https://t.me/YOUR_USERNAME">Telegram</a>
+<canvas id="space"></canvas>
+<div class="nebula"></div>
 
-  <audio id="music" src="music.mp3" loop></audio>
-  <button id="play">▶ Play music</button>
-</main>
+<div class="blackhole" id="hole">
+  <div class="disk"></div>
+  <div class="disk2"></div>
+  <div class="core"></div>
+</div>
+
+<div class="planet"></div>
+
+<div class="card">
+
+  <div class="avatar-ring">
+    <img class="avatar" src="profile.jpg" alt="Profile picture">
+  </div>
+
+  <h1>UDAY</h1>
+  <p class="subtitle">LOST IN THE UNIVERSE</p>
+
+  <div class="links">
+    <a href="https://instagram.com/" target="_blank">INSTAGRAM</a>
+    <a href="https://discord.com/" target="_blank">DISCORD</a>
+  </div>
+
+  <button class="music" onclick="toggleMusic()" id="musicBtn">
+    ♫ PLAY MUSIC
+  </button>
+
+  <audio id="audio" src="music.mp3" loop></audio>
+
+  <p class="footer">SOMEWHERE IN INFINITY ✦</p>
+</div>
+
 <script>
-const music = document.getElementById("music");
-const button = document.getElementById("play");
-button.onclick = async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      button.textContent = "⏸ Pause music";
-    } catch {
-      button.textContent = "Music unavailable";
-    }
-  } else {
-    music.pause();
-    button.textContent = "▶ Play music";
+// STAR FIELD
+const canvas=document.getElementById("space");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+  stars=Array.from({length:250},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5,
+    a:Math.random(),
+    speed:Math.random()*.008
+  }));
+}
+resize();
+window.addEventListener("resize",resize);
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  stars.forEach(s=>{
+    s.a+=s.speed;
+    ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
+    ctx.fillStyle="white";
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+
+    s.y+=.12;
+    if(s.y>canvas.height)s.y=0;
+  });
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+}
+animate();
+
+// MOUSE PARALLAX
+document.addEventListener("mousemove",e=>{
+  const x=(e.clientX/innerWidth-.5)*25;
+  const y=(e.clientY/innerHeight-.5)*25;
+  document.getElementById("hole").style.setProperty("--mx",x+"px");
+  document.getElementById("hole").style.setProperty("--my",y+"px");
+});
+
+// MUSIC
+function toggleMusic(){
+  const audio=document.getElementById("audio");
+  const btn=document.getElementById("musicBtn");
+
+  if(audio.paused){
+    audio.play();
+    btn.textContent="♫ PAUSE MUSIC";
+  }else{
+    audio.pause();
+    btn.textContent="♫ PLAY MUSIC";
   }
-};
+}
 </script>
+
 </body>
 </html>
